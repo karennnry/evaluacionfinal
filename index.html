@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estados del Agua</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Henny+Penny&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Oi&family=Peralta&family=Space+Grotesk:wght@300;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <div class="fondo-geometrico"></div>
+
+    <svg style="width: 0; height: 0; position: absolute;" aria-hidden="true">
+        <filter id="noise">
+            <feTurbulence type="turbulence" baseFrequency="0.9" numOctaves="2" seed="1" stitchTiles="stitch" result="turbulence"></feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="30" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+        </filter>
+    </svg>
+
+    <div class="wrapper">
+        <div class="card"></div>
+        
+        <div class="contenido">
+            <h2 class="title">Estados del Agua</h2>
+
+            <div class="espacio-imagen">
+                <img src="img/agua.png" alt="Gráfica de enfriamiento del agua">
+            </div>
+
+            <form id="formularioAgua">
+                <div class="campo">
+                    <label for="tempCelsius">Temperatura en grados Celsius (°C):</label>
+                    <input type="number" id="tempCelsius" step="any" required placeholder="Ej. 25">
+                    <div id="errorMensaje" class="error">Por favor, ingresa un número válido.</div>
+                </div>
+
+                <button type="submit">Calcular y Ver Estado</button>
+            </form>
+
+            <div id="resultado">
+                <div class="dato-resaltado" id="txtFahrenheit"></div>
+                <div class="estado" id="txtEstado"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="programa.js"></script>
+</body>
+</html>

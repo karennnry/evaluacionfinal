@@ -1,0 +1,228 @@
+:root {
+    --aqua: #45C4C4;
+    --peach: #F38B7B;
+    --pink: #F6C6C6;
+    --vanilla: #FDF6E3;
+    --blue-dark: #3F5BA4;
+    --blue-light: #81A1D4;
+}
+
+body {
+    font-family: 'Merriweather', serif;
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+    position: relative;
+    overflow-x: hidden;
+    background-color: var(--blue-dark);
+}
+
+.fondo-geometrico {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background:
+        linear-gradient(135deg, var(--blue-dark) 25%, transparent 25%) -50px 0,
+        linear-gradient(225deg, var(--blue-dark) 25%, transparent 25%) -50px 0,
+        linear-gradient(315deg, var(--blue-dark) 25%, transparent 25%),
+        linear-gradient(45deg, var(--blue-dark) 25%, transparent 25%),
+        linear-gradient(to bottom, var(--aqua) 0%, var(--blue-dark) 100%);
+    background-size: 100px 100px, 100px 100px, 100px 100px, 100px 100px, 100% 100%;
+    background-color: var(--blue-light);
+}
+
+.fondo-geometrico::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 0% 100%, rgba(255, 255, 255, 0.2) 0%, transparent 50%);
+    background-size: 50% 50%;
+    background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+    background-repeat: no-repeat;
+}
+
+.wrapper, .wrapper * {
+    box-sizing: border-box;
+}
+
+.wrapper {
+    width: 100%;
+    max-width: 500px;
+    min-height: 600px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    position: relative;
+    border-radius: 16px;
+    font-family: "Space Grotesk", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--vanilla);
+}
+
+.card {
+    width: 110%;
+    height: 110%;
+    translate: -5% -5%;
+    filter: url("#noise");
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    --color-1: var(--vanilla);
+    --color-2: var(--aqua);
+    --color-3: var(--vanilla);
+    background: radial-gradient(
+        circle at 50% 100%,
+        var(--color-1) 10%,
+        var(--color-2) 40% 50%,
+        var(--color-3) 65%
+    ) no-repeat center / auto;
+}
+
+.contenido {
+    position: relative;
+    z-index: 2;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.title {
+    text-align: center;
+    font-family: 'Peralta', cursive;
+    font-size: 32px;
+    font-weight: 400;
+    margin-top: 0;
+    margin-bottom: 25px;
+    letter-spacing: -0.02em;
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    background: linear-gradient(135deg, var(--peach) 0%, var(--blue-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0px 4px 12px rgba(63, 91, 164, 0.2));
+}
+
+.wrapper:hover .title {
+    letter-spacing: 0.02em;
+    filter: drop-shadow(0px 8px 16px rgba(243, 139, 123, 0.4));
+}
+
+.espacio-imagen {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(4px);
+    border: 2px dashed var(--blue-light);
+    border-radius: 8px;
+    margin-bottom: 25px;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.espacio-imagen img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+}
+
+.campo {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    color: var(--blue-dark);
+    font-size: 15px;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    border: 2px solid var(--blue-light);
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #333;
+    transition: all 0.3s;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: var(--aqua);
+    box-shadow: 0 0 0 3px rgba(69, 196, 196, 0.3);
+    background-color: #fff;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--blue-dark);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 18px;
+    font-family: 'Peralta', cursive;
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(63, 91, 164, 0.3);
+}
+
+button:hover {
+    background-color: var(--aqua);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(69, 196, 196, 0.4);
+}
+
+#resultado {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 8px;
+    display: none;
+    background-color: rgba(253, 246, 227, 0.9);
+    border-left: 6px solid var(--peach);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.dato-resaltado {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: var(--blue-dark);
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.estado {
+    font-family: 'Peralta', cursive;
+    font-size: 24px;
+    color: var(--blue-dark);
+    margin-top: 5px;
+}
+
+.error {
+    color: #d9534f;
+    font-size: 14px;
+    margin-top: 5px;
+    display: none;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: bold;
+}
